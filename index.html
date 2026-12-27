@@ -139,7 +139,7 @@ dialog::backdrop{background:#0008}@media(min-width:620px){dialog{margin:auto;bor
  <button data-go="col"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>컬렉션</button>
  <button id="scan"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>카드 찍기</button>
 </div></nav>
-<dialog id="dlg" aria-label="입력 창"><div class="sh" id="sheet"></div></dialog>
+<dialog id="dlg" aria-label="입력 창"><div class="sh" id="sheet" tabindex="-1" style="outline:none"></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <!-- 전국도감 순서: 일본어,한국어,영어 이름 (PokeAPI) -->
@@ -213,7 +213,7 @@ function grid(){
 }
 let tt;const toast=(m,undo)=>{const t=$('toast');t.innerHTML=`<span>${E(m)}</span>${undo?'<button>되돌리기</button>':'<span style="height:44px"></span>'}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000);if(undo)t.querySelector('button').onclick=()=>{S.cards=undo.cards;S.tx=undo.tx;t.hidden=true;render()}};
 const keep=()=>JSON.parse(JSON.stringify({cards:S.cards,tx:S.tx}));
-let ac=null;const dlg=$('dlg'),open=h=>{$('sheet').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0},close=()=>dlg.close();
+let ac=null;const dlg=$('dlg'),open=h=>{$('sheet').innerHTML=h;if(!dlg.open)dlg.showModal();$('sheet').focus({preventScroll:true});dlg.scrollTop=0},close=()=>dlg.close();
 dlg.addEventListener('close',()=>{ac?.abort();ac=null;if(needPull)setTimeout(pull,300);});dlg.addEventListener('click',e=>{if(e.target==dlg)close()});
 const head=t=>`<div class="row"><h2>${t}</h2><button data-x aria-label="닫기" style="font-size:26px;width:44px">×</button></div>`;
 const opt=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join(''),fld=(id,l,v,x='')=>`<label for="${id}">${l}<input id="${id}" value="${E(v)}" ${x}></label>`,sel=(id,l,a,v)=>`<label for="${id}">${l}<select id="${id}">${opt(a,v)}</select></label>`,N='inputmode="numeric" placeholder="0"';
@@ -246,7 +246,7 @@ let CF=LS.get('pk.cf',{url:'',t:''}),base={tx:{},cards:{}},srv={},rawNew={},shee
 const fresh=async()=>{try{const h=(await fetch('./index.html',{method:'HEAD',cache:'no-store'})).headers,e=h.get('etag')||h.get('last-modified')||'';if(etag&&e&&e!=etag&&!dlg.open&&!pushing&&!diff().n&&!photoLeft().length&&!$('qa').value&&!$('qm').value)return location.reload();etag=etag||e}catch{}};
 const fail=(code,m)=>Object.assign(new Error(m),{code});
 async function api(a,p={},ms=60000){const ab=new AbortController,tm=setTimeout(()=>ab.abort(),ms);let j;
- try{const x=await fetch(CF.url,{method:'POST',body:JSON.stringify({a,t:CF.t,...p}),signal:ab.signal,credentials:'omit'});j=await x.text()}catch{throw fail('net','인터넷 연결을 확인해 주세요.')}finally{clearTimeout(tm)}
+ try{const x=await fetch(CF.url,{method:'POST',body:JSON.stringify({a,t:CF.t,...p}),signal:ab.signal,credentials:'omit'});j=await x.text()}catch{if(ab.signal.aborted)throw fail('slow','답이 너무 늦어요.');throw fail('net','인터넷 연결을 확인해 주세요.')}finally{clearTimeout(tm)}
  try{j=JSON.parse(j)}catch{throw fail('url','서버 주소나 배포 설정을 확인해 주세요. 액세스 권한이 [모든 사용자]여야 해요.')}
  if(!j.ok){if(j.code=='auth'){CF.t='';LS.set('pk.cf',CF);gate('다시 비밀번호를 넣어 주세요.')}throw fail(j.code,j.error||'문제가 생겼어요.')}return j}
 const TXK=t=>({id:t.id,type:t.type,date:t.date,cat:t.cat||'',memo:t.memo||'',amt:+t.amt||0,fee:+t.fee||0,card:t.card||'',x:t.x||null});
@@ -318,7 +318,7 @@ async function crop(c){const F=$('ph');if(!c.raw){const b=F.querySelector('.btn'
   $('cc').onclick=()=>photo(c);$('ca').onclick=async()=>{const im2=await warp(c.raw,q);c.img=im2;c.q=q;photo(c)}}
 /* 스캔 */
 const shrink=(f,m)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};i.src=u});
-function scan(msg){open(head('카드 찍기')+`<p class="sub">카드 한 장을 정면으로, 아래쪽 번호까지 보이게 찍어 주세요.</p>${msg?`<p class="say" role="alert">${E(msg)}</p>`:''}
+function scan(msg){if(CF.url&&aiOn){fetch(CF.url,{credentials:'omit'}).catch(()=>{});cardDB()}open(head('카드 찍기')+`<p class="sub">카드 한 장을 정면으로, 아래쪽 번호까지 보이게 찍어 주세요.</p>${msg?`<p class="say" role="alert">${E(msg)}</p>`:''}
  <div class="act"><label class="btn y pick">카메라로 찍기<input type="file" id="p1" accept="image/*" capture="environment"></label><label class="btn g pick">앨범에서 고르기<input type="file" id="p2" accept="image/*"></label></div>
  <div class="act"><button class="btn g" id="man">직접 입력</button></div><p class="note" style="margin-top:12px">등급카드는 위쪽 라벨까지 나오게 찍어 주세요. 사진 인식은 Google Gemini 무료 버전을 써요.</p>`);
  $('p1').onchange=$('p2').onchange=e=>e.target.files[0]&&read(e.target.files[0]);
@@ -364,21 +364,28 @@ const PROMPT = [
   '"corners":[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]}',
   'corners는 케이스나 슬리브가 아니라 카드 종이의 네 모서리다. 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서. x는 가로, y는 세로이고 사진 왼쪽 위가 0,0, 오른쪽 아래가 1000,1000이다.'
 ].join('\n');
-const MODELS=['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],NEED=1;
+const MODELS=['gemini-3.5-flash-lite','gemini-3.1-flash-lite'],DEEP=['gemini-3.6-flash','gemini-3.8-flash'],NEED=1; /* 빠른 모델 먼저, 안 되거나 꼼꼼히 읽을 때만 큰 모델 */
 async function read(file){
- ac?.abort();const a=ac=new AbortController;let img,r;
- try{img=(await shrink(file,1400)).toDataURL('image/jpeg',.84)}catch{return a.signal.aborted||scan('사진을 열지 못했어요. 다른 사진으로 해 주세요.')}
- if(a.signal.aborted)return;busy({img,ko:'찍은'},'카드를 읽고 있어요. 10초쯤 걸려요.');
+ ac?.abort();const a=ac=new AbortController;let img,small;
+ try{img=(await shrink(file,1400)).toDataURL('image/jpeg',.84);small=(await shrink(file,1200)).toDataURL('image/jpeg',.8)}catch{return a.signal.aborted||scan('사진을 열지 못했어요. 다른 사진으로 해 주세요.')}
+ if(!a.signal.aborted)look(img,small,false)}
+async function look(img,small,deep){
+ ac?.abort();const a=ac=new AbortController;let r;
+ busy({img,ko:'찍은'},`<span id="bt">카드를 ${deep?'꼼꼼히 ':''}읽고 있어요</span> · <span id="bs">0</span>초</p><div class="act"><button class="btn g" id="bm">기다리지 않고 직접 입력</button></div><p>`);
+ const t0=Date.now(),tk=setInterval(()=>{const e=$('bs');if(!e||a.signal.aborted)return clearInterval(tk);const n=Math.round((Date.now()-t0)/1000);e.textContent=n;if(n==12)$('bt').textContent='조금 더 걸리고 있어요'},500);
  const blank={img,raw:img,rar:'기타',type:'무색',lang:'일본판'};
+ $('bm').onclick=()=>{a.abort();result(blank,'카드 정보를 직접 적어 주세요.')};
  if(!aiOn)return result(blank,'사진 인식 키가 아직 없어요. 카드 정보를 직접 적어 주세요.');
- try{r=(await api('scan',{img,prompt:PROMPT,models:MODELS},90000)).card}catch(e){if(a.signal.aborted||e.code=='auth')return;return result(blank,e.message+' 사진은 그대로 있으니 직접 적어도 돼요.')}
+ const ask=(m,ms)=>api('scan',{img:small,prompt:PROMPT,models:m},ms).then(x=>x.card);
+ try{try{r=await ask(deep?DEEP:MODELS,deep?60000:25000)}catch(e){if(a.signal.aborted||deep||!['quota','ai','slow'].includes(e.code))throw e;$('bt').textContent='다른 방법으로 다시 읽고 있어요';r=await ask(DEEP,60000)}}catch(e){if(a.signal.aborted||e.code=='auth')return;return result(blank,e.message+' 사진은 그대로 있으니 직접 적어도 돼요.')}
  if(a.signal.aborted)return;if(!r||r.is_card===false)return scan('사진에서 카드를 찾지 못했어요. 카드가 화면에 가득 차게 다시 찍어 주세요.');
  const x=await identify(r),c={img,raw:img,...x.c};let msg=x.msg;
  const qc=okQ((Array.isArray(r.corners)?r.corners:[]).map(p=>Array.isArray(p)?p:[p?.x,p?.y]));if(qc){c.q=qc;try{c.img=await warp(img,qc)}catch{}}else msg+=' 모서리는 직접 맞춰 주세요.';
- if(!a.signal.aborted)result(c,msg)}
+ if(!deep)c.again=()=>look(img,small,true);LS.set('pk.ms',((Date.now()-t0)/1000).toFixed(1));if(!a.signal.aborted)result(c,msg)}
 const advise=()=>{if($('adv'))$('adv').textContent=`컬렉션의 ${grp({rar:$('k6').value,gco:$('kg').checked})} 칸에 들어가요.`};
 function result(c,msg){c={ko:'',ja:'',set:'',code:'',no:'',val:0,cost:0,...c};
  open(head('카드 확인')+`${c.ko||c.img?'<div class="frame" id="ph"></div>':''}<p class="say" id="say" role="status">${E(msg)}</p>${cardF(c)}<p class="sub" id="adv" style="margin-top:12px"></p><p id="fe" role="alert" style="color:var(--red)"></p><div class="act"><button class="btn g" id="re">다시 찍기</button><button class="btn y" id="sv">컬렉션에 저장</button></div>`);
+ if(c.again){const y=document.createElement('button');y.className='btn g';y.style.cssText='width:100%;margin-top:10px';y.id='ag';y.textContent='틀렸어요? 더 꼼꼼히 다시 읽기';y.onclick=c.again;$('say').after(y)}
  photo(c);wire();$('re').onclick=()=>{ac?.abort();scan()};
  $('sv').onclick=()=>{const v=readF();if(!v.ko)return $('fe').textContent='카드 이름을 입력해 주세요.';const u=keep(),n={id:uid(),date:today(),sold:false,type:c.type||'무색',...v};if(c.q)n.q=c.q;if(c.img){setImg(n,c.img);if(c.raw){rawNew[n.id]=1;idb.put('r:'+n.id,c.raw)}}S.cards.push(n);
   S.tab='col';S.rar='전체';$('q').value='';close();render();scrollTo(0,0);$('grid').querySelector(`[data-card="${n.id}"]`)?.scrollIntoView({block:'center'});if(n.type=='무색'&&n.code&&n.no)cardDB().then(D=>{const k=Object.keys(D).find(k=>k.toUpperCase()==n.code.toUpperCase()),y=k&&(D[k].c[String(parseInt(n.no,10))]||'').split('|')[2],x=S.cards.find(x=>x.id==n.id);if(TY[y]&&y!='무색'&&x){x.type=y;render()}});toast('컬렉션에 저장했어요',u)}}
@@ -412,7 +419,7 @@ $('pad').onclick=e=>{const k=e.target.closest('[data-n]');if(k)tap(k.dataset.n)}
 addEventListener('keydown',e=>{if($('gate').hidden)return;if(/^\d$/.test(e.key))tap(e.key);else if(e.key=='Backspace')tap('x')});
 function wipe(){S.tx=[];S.cards=[];base={tx:{},cards:{}};srv={};rawNew={};IMG.clear();idb.clear();LS.del('pk.data');fk=''}
 $('vsw').onclick=()=>{LS.set('pk.inc',!LS.get('pk.inc',false));render()};
-$('st').onclick=()=>{const n=diff().n+photoLeft().length;open(head('설정')+`<p class="say">${E(stMsg||'저장됨')}${n?` · 아직 못 보낸 것 ${n}개`:''}</p><div class="act"><button class="btn g" id="s1">새로고침</button>${/^https:\/\/docs\.google\.com\//.test(sheetUrl)?`<a class="btn g" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${E(sheetUrl)}">구글 시트 열기</a>`:''}</div><p class="note" style="margin-top:14px">사진 인식: ${aiOn?'켜짐':'꺼짐 (시트 메뉴에서 Gemini 키를 넣으면 켜져요)'}</p>${srvVer<NEED?'<p class="say">시트의 앱스크립트 코드가 예전 것이에요. 새 Code.gs로 바꿔 주세요.</p>':''}<div class="act"><button class="btn g" id="s2">로그아웃</button></div><p id="s3" class="note" role="alert"></p>`);
+$('st').onclick=()=>{const n=diff().n+photoLeft().length;open(head('설정')+`<p class="say">${E(stMsg||'저장됨')}${n?` · 아직 못 보낸 것 ${n}개`:''}</p><div class="act"><button class="btn g" id="s1">새로고침</button>${/^https:\/\/docs\.google\.com\//.test(sheetUrl)?`<a class="btn g" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${E(sheetUrl)}">구글 시트 열기</a>`:''}</div><p class="note" style="margin-top:14px">사진 인식: ${aiOn?'켜짐':'꺼짐 (시트 메뉴에서 Gemini 키를 넣으면 켜져요)'}${LS.get('pk.ms','')?` · 지난번 ${E(LS.get('pk.ms',''))}초 걸림`:''}</p>${srvVer<NEED?'<p class="say">시트의 앱스크립트 코드가 예전 것이에요. 새 Code.gs로 바꿔 주세요.</p>':''}<div class="act"><button class="btn g" id="s2">로그아웃</button></div><p id="s3" class="note" role="alert"></p>`);
  $('s1').onclick=()=>{close();state('불러오는 중…');pull()};let sure=false;$('s2').onclick=async()=>{const k=diff().n+photoLeft().length;if(k&&!sure){sure=true;$('s3').textContent=`아직 못 보낸 기록 ${k}개가 사라져요. 그래도 로그아웃하려면 한 번 더 눌러 주세요.`;return}try{await api('logout')}catch{}CF.t='';LS.set('pk.cf',CF);clearTimeout(pt);wipe();gate();render()}};
 addEventListener('online',()=>{fails=0;pull()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){fresh();if(diff().n||photoLeft().length){fails=0;push()}else if(Date.now()-lastPull>60000)pull()}});
 {const d=LS.get('pk.data',null);if(d&&d.tx&&d.cards){S.tx=d.tx;S.cards=d.cards;base=d.base||base;srv=d.srv||{};rawNew=d.rawNew||{};sheetUrl=d.sheetUrl||'';aiOn=d.aiOn!==false}}
