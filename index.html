@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>포켓몬카드 가계부</title>
+<title>카드테크</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://raw.githubusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffd62e">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="카드 가계부">
+<meta name="apple-mobile-web-app-title" content="카드테크">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -28,7 +28,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 section[hidden],[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #st{position:absolute;top:calc(18px + env(safe-area-inset-top));right:14px;z-index:12;padding:0 10px;font-size:13px;font-weight:600;color:#4f4615}
-.first{margin:auto;align-self:center;background:#191813;color:#ffd62e;border-radius:14px;padding:14px 22px;font-weight:700}
+.fan .first{flex:none;margin:auto;align-self:center;background:#191813;color:#ffd62e;border-radius:14px;padding:14px 26px;font-weight:700;text-align:center;cursor:pointer}.fan:has(.first)::before,.fan:has(.first)::after{display:none}
 #gate{position:fixed;inset:0;z-index:20;background:#ffd62e;color:#191813;overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
 #gate form{width:100%;max-width:340px}#gate img{width:76px;height:76px;border-radius:18px;display:block;margin-bottom:18px}#gate h1{font-size:34px}
 #gate label{display:block;margin-top:18px;font-weight:600;font-size:15px}#gate input{display:block;width:100%;height:52px;margin-top:6px;border:0;border-radius:14px;background:#fff;color:#191813;padding-inline:16px;font-size:17px}
@@ -65,7 +65,7 @@ section[hidden],[hidden]{display:none!important}
 .list strong{font-weight:600}.list .num{font-weight:700;text-align:right}.sell{color:var(--blue)}
 .note{font-size:13px;color:var(--sub);padding-block:8px}
 </style>
-<div id="gate" hidden><form id="gf"><img src="icon-180.png" alt=""><h1>포켓몬카드 가계부</h1>
+<div id="gate" hidden><form id="gf"><img src="icon-180.png" alt=""><h1>카드테크</h1>
  <div id="gul"><label for="gu">웹 앱 주소<input id="gu" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://script.google.com/…/exec"></label><button class="btn" id="gb1">다음</button></div>
  <div id="gpn"><p id="gpl" style="font-weight:600">비밀번호 4자리</p><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
  <p id="ge" role="alert"></p>
@@ -121,7 +121,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(100%,5
 dialog::backdrop{background:#0008}@media(min-width:620px){dialog{margin:auto;border-radius:24px}}
 .sh{padding:12px 20px calc(28px + env(safe-area-inset-bottom))}.sh label{display:block;font-size:14px;color:var(--sub);margin-top:12px}
 .sh input:not([type=checkbox]):not([type=file]),.sh select{display:block;width:100%;height:48px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding-inline:12px;font-size:16px}
-.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.sh .ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;accent-color:#c69a00;flex:none}
+.sh input[type=date][type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;margin-inline:0;padding-inline:10px;text-align:left;line-height:normal}.sh input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}.sh input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;width:16px;height:16px;flex:none}.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.sh .ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;accent-color:#c69a00;flex:none}
 .pick{position:relative;display:block!important;text-align:center;color:inherit!important;font-size:16px!important;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pick:focus-within{outline:3px solid var(--blue)}
 .frame{background:#191813;border-radius:18px;padding:24px;display:grid;place-items:center;margin-top:12px;position:relative;overflow:hidden}.frame .card{width:min(52%,190px)}
 .ed{position:relative;width:100%;max-width:340px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ed img{display:block;width:100%}.ed svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.ed button{position:absolute;width:48px;height:48px;margin:-24px;touch-action:none;display:grid;place-items:center;cursor:grab}.ed button::before{content:"";width:24px;height:24px;border-radius:50%;border:3px solid var(--sun);background:#19181355;box-shadow:0 0 0 1.5px #191813}
