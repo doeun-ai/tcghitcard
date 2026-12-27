@@ -21,7 +21,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,p{margin:0}h1{font-size:clamp(32px,7vw,46px);line-height:1.08;letter-spacing:-.03em}h2{font-size:21px;letter-spacing:-.02em}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus{outline:none}.kb :focus-visible{outline:3px solid var(--blue);outline-offset:2px}.sh input:focus,.sh select:focus{border-color:var(--ink)!important}
 .in{max-width:960px;margin:auto;padding-inline:20px}.sub{color:var(--sub);font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .btn{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:700}.btn.y{background:var(--sun);color:#191813}.btn.g{background:var(--soft);color:var(--ink)}
@@ -39,7 +39,7 @@ section[hidden],[hidden]{display:none!important}
 .card svg{width:62%;fill:#fff;opacity:.92}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#fff7 36%,#7ff5ff4d 44%,#ff9be84d 52%,#fff59a59 58%,transparent 74%);pointer-events:none}
 .card b{font-size:max(9.5cqw,11px);display:flex;align-items:center;gap:.35em;white-space:nowrap}.card b span{overflow:hidden;text-overflow:ellipsis}.card b small{flex:none;margin-left:auto}u{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-size:.68em;font-weight:700;line-height:1;text-decoration:none;background:#fff;color:#191813}.card i{font-style:normal;font-size:max(5.4cqw,9px);line-height:1.15;display:flex;justify-content:space-between;font-weight:600}
-.card.ph{padding:0;aspect-ratio:63/88}.card.ph::after{display:none}.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card em{position:absolute;z-index:1;top:11%;right:7%;font-style:normal;font-weight:800;font-size:max(6.8cqw,10px);line-height:1;background:var(--sun);color:#191813;border-radius:99px;padding:.38em .7em;box-shadow:0 1px 4px #0006}.card.fr .art{z-index:1}.card em.ing{background:#fff}.card .art{position:relative}.card .art em{top:4%;right:4%}.card small{font-size:.78em;font-weight:700}
+.card.ph{padding:0;aspect-ratio:63/88}.card.ph::after{display:none}.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card em{position:absolute;z-index:1;top:4cqw;right:4cqw;font-style:normal;font-weight:800;font-size:max(6.8cqw,10px);line-height:1;background:var(--sun);color:#191813;border-radius:99px;padding:.38em .7em;box-shadow:0 1px 4px #0006}.card.fr .art{z-index:1}.card em.ing{background:#fff}.card .art{position:relative}.card .art em{top:3cqw;right:3cqw}.card small{font-size:.78em;font-weight:700}
 </style>
 </head>
 <body>
@@ -121,8 +121,8 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(100%,5
 dialog::backdrop{background:#0008}@media(min-width:620px){dialog{margin:auto;border-radius:24px}}
 .sh{padding:12px 20px calc(28px + env(safe-area-inset-bottom))}.sh label{display:block;font-size:14px;color:var(--sub);margin-top:12px}
 .sh input:not([type=checkbox]):not([type=file]),.sh select{display:block;width:100%;height:48px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding-inline:12px;font-size:16px}
-.sh input[type=date][type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;margin-inline:0;padding-inline:10px;text-align:left;line-height:normal}.sh input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}.sh input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;width:16px;height:16px;flex:none}.net{background:var(--soft);border-radius:12px;padding:11px 14px;margin-top:14px;font-size:15px}.net b{color:var(--blue)}.net span{display:block;font-size:13px;color:var(--sub)}.net.bad{color:var(--red)}.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.sh .ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;accent-color:#c69a00;flex:none}
-.pick{position:relative;display:block!important;text-align:center;color:inherit!important;font-size:16px!important;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pick:focus-within{outline:3px solid var(--blue)}
+.sh input[type=date][type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;margin-inline:0;padding-inline:10px;text-align:left;line-height:normal}.sh input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}.sh input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;width:16px;height:16px;flex:none}.sh label.chg,.sh label.chg input,.sh label.chg select{color:var(--red)!important;border-color:var(--red)!important}.sh label.chg input,.sh label.chg select{font-weight:700}.chg small{display:block;margin-top:4px;font-size:13px}.net{background:var(--soft);border-radius:12px;padding:11px 14px;margin-top:14px;font-size:15px}.net b{color:var(--blue)}.net span{display:block;font-size:13px;color:var(--sub)}.net.bad{color:var(--red)}.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.sh .ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;accent-color:#c69a00;flex:none}
+.pick{position:relative;display:block!important;text-align:center;color:inherit!important;font-size:16px!important;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.kb .pick:focus-within{outline:3px solid var(--blue)}
 .frame{background:#191813;border-radius:18px;padding:24px;display:grid;place-items:center;margin-top:12px;position:relative;overflow:hidden}.frame .card{width:min(52%,190px)}
 .ed{position:relative;width:100%;max-width:340px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ed img{display:block;width:100%}.ed svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.ed button{position:absolute;width:48px;height:48px;margin:-24px;touch-action:none;display:grid;place-items:center;cursor:grab}.ed button::before{content:"";width:24px;height:24px;border-radius:50%;border:3px solid var(--sun);background:#19181355;box-shadow:0 0 0 1.5px #191813}
 .ed canvas{position:absolute;top:8px;width:110px;height:110px;border-radius:50%;border:3px solid var(--sun);pointer-events:none}.frame .seg{width:100%;margin:0 0 16px;color:var(--ink)}
@@ -153,7 +153,7 @@ const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TY={풀:['#3c8d40','#8fce6b','M12 2C4 7 3 15 7 21c1-5 3-8 7-11-3 4-5 8-5 12 9 0 12-9 3-20z'],불꽃:['#cf4021','#ff9d4a','M12 1c1 5 7 7 7 14a7 7 0 01-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 1-10z'],물:['#1f77c4','#79c8f2','M12 2c4 6 7 9 7 13a7 7 0 01-14 0c0-4 3-7 7-13z'],번개:['#c89200','#ffe169','M14 1L4 14h7l-2 9 11-14h-7z'],초:['#a83f8e','#f0a3d8','M12 5c5 0 9 4 11 7-2 3-6 7-11 7S3 15 1 12c2-3 6-7 11-7zm0 3a4 4 0 100 8 4 4 0 000-8z'],격투:['#a4562b','#e3a26c','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'],악:['#2c3c44','#6f8b96','M15 2a10 10 0 107 15A9 9 0 0115 2z'],강철:['#65757d','#b9c8cf','M12 2l9 5v10l-9 5-9-5V7zm0 6a4 4 0 100 8 4 4 0 000-8z'],드래곤:['#8a7420','#d8c55d','M12 1l4 8 7 3-7 3-4 8-4-8-7-3 7-3z'],무색:['#85807a','#d3cec5','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'],트레이너스:['#28706f','#83c9c4','M4 3h16v18H4zm4 5v2h8V8zm0 5v2h8v-2z']};
 const RAR=['C','U','R','RR','RRR','ACE','AR','CHR','SR','SSR','CSR','HR','UR','SAR','MUR','BWR','PROMO','기타'],HI=['AR','CHR','SR','SSR','CSR','HR','UR','SAR','MUR','BWR'];
 const CAT=['팩·박스','싱글카드','오리파','보관용품','그레이딩','배송·수수료','기타'],CH=['번개장터','크림','당근','카드샵 매입','기타'];
-const GCO=['PSA','BRG','BGS','CGC','기타'],GNO=['감정중','10','9.5','9','8.5','8','7.5','7','6','모름'],gl=c=>c.gco?((c.gco=='기타'?'감정 ':c.gco)+(c.gno=='모름'?'':c.gno=='감정중'?' 감정중':c.gno)).trim():'',nm=c=>[c.ko,c.rar,gl(c)].filter(Boolean).join(' ');
+const GCO=['PSA','BRG','BGS','CGC','기타'],GNO=['감정중','10','9.5','9','8.5','8','7.5','7','6'],gl=c=>c.gco?((c.gco=='기타'?'감정 ':c.gco)+(c.gno=='모름'?'':c.gno=='감정중'?' 감정중':c.gno)).trim():'',nm=c=>[c.ko,c.rar,gl(c)].filter(Boolean).join(' ');
 const GR=['등급카드','HIT','AR','기타'],grp=c=>c.gco?'등급카드':['AR','CHR'].includes(c.rar)?'AR':HI.includes(c.rar)?'HIT':'기타';
 const LAN=['일본판','한국판','영문판','기타'];
 let S={cards:[],tx:[],tab:'home',f:'all',rar:'전체',m:'',q:null};
@@ -281,13 +281,23 @@ async function prune(){const ok=new Set(S.cards.flatMap(c=>['i:'+ikey(c),'r:'+c.
 async function getRaw(c){let v=await idb.get('r:'+c.id);if(!v&&srv[c.id]){v=(await api('raw',{id:c.id})).img;if(v)idb.put('r:'+c.id,v)}return v||''}
 /* 카드 정보 */
 const K={ko:'k1',ja:'k2',set:'k3',code:'k4',no:'k5',rar:'k6',lang:'k8',val:'k9'};
-const cardF=c=>`${fld('k1','카드 이름',c.ko)}${fld('k2','원어 이름',c.ja,'lang="ja"')}${fld('k3','카드 라인업 (확장팩)',c.set)}<div class="f2">${fld('k4','팩 코드',c.code)}${fld('k5','카드 번호',c.no)}${sel('k6','등급',RAR,c.rar)}${sel('k8','언어판',LAN,c.lang)}</div><label class="ck"><input type="checkbox" id="kg" ${c.gco?'checked':''}>등급카드 (감정받았거나 맡긴 카드)</label><div class="f2 gb" id="gb" ${c.gco?'':'hidden'}>${sel('kc','감정 회사',GCO,c.gco||'PSA')}${sel('kn','감정 등급',GNO,c.gno||'10')}</div>${fld('k9','시세 (비워 둬도 돼요)',c.val||'',N)}<p class="sub" style="margin-top:14px">사이트에서 시세 보기</p><div class="lk" id="lk"></div>`;
+const cardF=c=>`${fld('k1','카드 이름',c.ko)}${fld('k2','원어 이름',c.ja,'lang="ja"')}${fld('k3','카드 라인업 (확장팩)',c.set)}<div class="f2">${fld('k4','팩 코드',c.code)}${fld('k5','카드 번호',c.no)}${sel('k6','등급',RAR,c.rar)}${sel('k8','언어판',LAN,c.lang)}</div><label class="ck"><input type="checkbox" id="kg" ${c.gco?'checked':''}>등급카드 (감정받았거나 맡긴 카드)</label><div class="f2 gb" id="gb" ${c.gco?'':'hidden'}>${sel('kc','감정 회사',GCO,c.gco||'PSA')}${sel('kn','감정 등급',c.gno=='모름'?[...GNO,'모름']:GNO,c.gno||'10')}</div>${fld('k9','시세 (비워 둬도 돼요)',c.val||'',N)}<p class="sub" style="margin-top:14px">사이트에서 시세 보기</p><div class="lk" id="lk"></div>`;
 const readF=()=>({...Object.fromEntries(Object.entries(K).map(([k,i])=>[k,k=='val'?int($(i).value):$(i).value.trim()])),gco:$('kg').checked?$('kc').value:'',gno:$('kg').checked?$('kn').value:''});
 
 function links(){const v=readF(),q=encodeURIComponent,k=[v.ko,HI.includes(v.rar)?v.rar:''].filter(Boolean).join(' ');$('lk').innerHTML=[['크림','https://kream.co.kr/search?keyword='+q(k)],['번개장터','https://m.bunjang.co.kr/search/products?q='+q([k,v.gno=='감정중'?'':gl(v)].filter(Boolean).join(' '))],['카드러쉬(일본)','https://www.cardrush-pokemon.jp/product-list?keyword='+q((v.ja+' '+v.no).trim())],['스니덩크(일본)','https://snkrdunk.com/search?keywords='+q(v.ja||v.no)]].map(x=>`<a href="${E(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}
 function wire(){$('sheet').addEventListener('input',()=>$('lk')&&links());$('sheet').addEventListener('change',()=>$('lk')&&links());links();const up=()=>{$('gb').hidden=!$('kg').checked;advise();if(phc&&!$('ca')){const v=readF();Object.assign(phc,{gco:v.gco,gno:v.gno});photo(phc)}};$('kg').onchange=$('kc').onchange=$('kn').onchange=up;$('k6').onchange=advise;up()}
-function cardSheet(c){open(head(E(nm(c)))+`<div class="frame" id="ph"></div>${cardF(c)}<div class="act"><button class="btn g" id="cx">삭제</button><button class="btn g" id="cv">수정 저장</button></div>${c.sold?'<p class="say">판매 완료된 카드예요.</p>':'<div class="act"><button class="btn y" id="cb">판매 기록하기</button></div>'}`);
- const w={...c};photo(w);wire();$('cv').onclick=()=>{const u=keep();Object.assign(c,readF(),{q:w.q});if(w.img)setImg(c,w.img);close();render();toast('카드 정보를 고쳤어요',u)};
+/* 저장된 카드의 사진 바꾸기: 새 사진을 읽어 달라진 칸만 새 값으로 바꾸고 빨갛게 표시한다. [수정 저장]을 눌러야 저장된다 */
+const recog=async img=>{const go=(m,ms)=>api('scan',{img,prompt:PROMPT,models:m},ms).then(x=>x.card);try{return await go(MODELS,25000)}catch(e){if(!['quota','ai','slow'].includes(e.code))throw e;return go(DEEP,60000)}};
+async function swap(w,file){const F=$('ph'),say=t=>{const e=$('say');e.hidden=false;e.textContent=t},here=()=>dlg.open&&$('ph')===F;let img,small;
+ try{img=(await shrink(file,1400)).toDataURL('image/jpeg',.84);small=(await shrink(file,1200)).toDataURL('image/jpeg',.8)}catch{return here()&&say('사진을 열지 못했어요. 다른 사진으로 해 주세요.')}
+ if(!here())return;Object.assign(w,{img,raw:img,q:null,fresh:true});photo(w);$('swt').textContent='다른 사진으로 바꾸기';for(const l of $('sheet').querySelectorAll('.chg')){l.classList.remove('chg');l.querySelector('small').remove()}
+ const seen=img,same=()=>here()&&w.raw===seen;let r=null,err='';if(aiOn){say('새 사진을 읽고 있어요…');try{r=await recog(small)}catch(e){err=e.message}}else err='사진 인식 키가 없어요.';if(!same())return;
+ const cut=await autoCrop(img,r?.corners).catch(()=>null);if(!same())return;if(cut&&!$('ca')){w.q=cut.q;w.img=cut.img;photo(w)}
+ if(!r||r.is_card===false)return say((err||'카드를 읽지 못했어요.')+' 사진만 바꿨어요. [수정 저장]을 눌러 주세요.');
+ const x=(await identify(r)).c;if(!same())return;let n=0;for(const k of['ko','ja','set','code','no','rar','lang']){const e=$(K[k]),v=x[k]||'',o=e.value.trim();if(!v||v=='기타'||v===o)continue;e.value=v;if(e.value!==v){e.value=o;continue}n++;const l=e.closest('label'),t=document.createElement('small');t.textContent='이전: '+(o||'비어 있음');l.classList.add('chg');l.append(t)}
+ if(n)w.type=x.type;links();say(n?`새 사진에서 읽은 내용이 ${n}곳 달라서 빨간색으로 바꿔 뒀어요. 확인하고 [수정 저장]을 눌러 주세요.`:'카드 정보는 그대로예요. [수정 저장]을 누르면 사진이 바뀌어요.')}
+function cardSheet(c){open(head(E(nm(c)))+`<div class="frame" id="ph"></div><label class="btn g pick" style="margin-top:10px"><span id="swt">사진 ${c.iv?'바꾸기':'넣기'}</span><input type="file" id="sw" accept="image/*"></label><p class="say" id="say" role="status" hidden></p>${cardF(c)}<div class="act"><button class="btn g" id="cx">삭제</button><button class="btn y" id="cv">수정 저장</button></div>${c.sold?'<p class="say">판매 완료된 카드예요.</p>':'<div class="act"><button class="btn y" id="cb">판매 기록하기</button></div>'}`);
+ const w={...c};photo(w);wire();$('sw').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)swap(w,f)};$('cv').onclick=()=>{const u=keep();Object.assign(c,readF(),{q:w.q,type:w.type});if(w.img)setImg(c,w.img);if(w.img&&w.fresh){rawNew[c.id]=1;idb.put('r:'+c.id,w.raw)}close();render();toast('카드 정보를 고쳤어요',u)};
  $('cx').onclick=()=>{const u=keep();S.cards=S.cards.filter(x=>x!==c);close();render();toast('컬렉션에서 뺐어요',u)};
  if(!c.sold)$('cb').onclick=()=>txForm(null,{type:'sell',card:c.id,memo:nm(c),amt:c.val||''})}
 /* 한국어 이름: AI 추측 대신 공식 이름표로 바꾼다. 못 찾으면 null */
@@ -305,22 +315,49 @@ async function warp(raw,q){const i=await loadI(raw),sw=i.width,sh=i.height,c=doc
  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q.map(p=>[p[0]*(sw-1),p[1]*(sh-1)]),ax=x1-x2,bx=x3-x2,sx=x0-x1+x2-x3,ay=y1-y2,by=y3-y2,sy=y0-y1+y2-y3,n=ax*by-bx*ay,g=(sx*by-bx*sy)/n,h=(ax*sy-sx*ay)/n,A=x1-x0+g*x1,B=x3-x0+h*x3,F=y1-y0+g*y1,G=y3-y0+h*y3;
  for(let r=0,k=0;r<H;r++)for(let t=0;t<W;t++,k+=4){const u=(t+.5)/W,v=(r+.5)/H,z=g*u+h*v+1,X=Math.max(0,Math.min(sw-1.001,(A*u+B*v+x0)/z)),Y=Math.max(0,Math.min(sh-1.001,(F*u+G*v+y0)/z)),xi=X|0,yi=Y|0,fx=X-xi,fy=Y-yi,p=(yi*sw+xi)*4,w=sw*4;for(let e=0;e<3;e++)d[k+e]=(S0[p+e]*(1-fx)+S0[p+4+e]*fx)*(1-fy)+(S0[p+w+e]*(1-fx)+S0[p+w+4+e]*fx)*fy;d[k+3]=255}
  ox.putImageData(D,0,0);return o.toDataURL('image/jpeg',.86)}
+/* 네 변의 실제 테두리 선을 픽셀에서 찾아 모서리를 다시 계산한다 (둥근 모서리·카드 비율로 액자선과 케이스 선을 가려냄) */
+function refine(D,W,H,q0,CFG){
+ const P=q0.map(p=>[p[0]*W,p[1]*H]),N=72,len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),px=(x,y,c)=>{const xi=x<0?0:x>W-2?W-2:x|0,yi=y<0?0:y>H-2?H-2:y|0,fx=Math.min(1,Math.max(0,x-xi)),fy=Math.min(1,Math.max(0,y-yi)),k=(yi*W+xi)*4+c;return(D[k]*(1-fx)+D[k+4]*fx)*(1-fy)+(D[k+W*4]*(1-fx)+D[k+W*4+4]*fx)*fy};
+ const cw=(len(P[0],P[1])+len(P[3],P[2]))/2,ch=(len(P[0],P[3])+len(P[1],P[2]))/2,R=Math.round(Math.max(cw,ch)*CFG.R),sides=[];
+ for(let s=0;s<4;s++){const A=P[s],B=P[(s+1)%4],L=len(A,B),tx=(B[0]-A[0])/L,ty=(B[1]-A[1])/L,nx=ty,ny=-tx,g=[],all=[]; // n: 바깥쪽
+  for(let i=0;i<N;i++){const u=.1+.8*i/(N-1),x=A[0]+(B[0]-A[0])*u,y=A[1]+(B[1]-A[1])*u,row=new Float32Array(2*R+1),c=[];
+   for(let t=-R-2;t<=R+2;t++){const v=[0,0,0];for(let e=0;e<3;e++)for(const o of[-3,0,3])v[e]+=px(x+nx*t+tx*o,y+ny*t+ty*o,e)/3;c.push(v)}
+   for(let t=0;t<=2*R;t++){const a=c[t],a2=c[t+1],b=c[t+4],b2=c[t+3];let d=0;for(let e=0;e<3;e++)d+=Math.abs((b[e]+b2[e]-a[e]-a2[e])/2);const X=x+nx*(t-R),Y=y+ny*(t-R);row[t]=X<2||Y<2||X>W-3||Y>H-3?0:d;all.push(row[t])}g.push(row)}
+  all.sort((a,b)=>a-b);const cap=Math.max(CFG.lo,Math.min(CFG.hi,all[all.length*.93|0]));
+  const S=g.map(r=>{const o=new Float32Array(r.length);for(let t=0;t<r.length;t++)o[t]=Math.min(1,Math.max(r[t],(r[t-1]||0)*.9,(r[t+1]||0)*.9)/cap);return o});
+  const list=[],sk=Math.round(L*.05);
+  for(let a=0;a<=2*R;a++)for(let b=Math.max(0,a-sk);b<=Math.min(2*R,a+sk);b++){let m=0;for(let i=0;i<N;i++)m+=S[i][Math.round(a+(b-a)*(.1+.8*i/(N-1)))];list.push([m/N,a-R,b-R])}
+  list.sort((a,b)=>b[0]-a[0]);const top=[];for(const l of list){if(top.length>=CFG.K||l[0]<.25)break;if(top.every(m=>Math.abs(m[1]-l[1])>CFG.nm||Math.abs(m[2]-l[2])>CFG.nm))top.push(l)}
+  if(!top.length)top.push([.2,0,0]);sides.push(top.map(l=>({s:l[0],m:(l[1]+l[2])/2,p:[A[0]+nx*l[1],A[1]+ny*l[1]],q:[B[0]+nx*l[2],B[1]+ny*l[2]]})))}
+ const X=(a,b)=>{const [x1,y1]=a.p,[x2,y2]=a.q,[x3,y3]=b.p,[x4,y4]=b.q,d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);if(Math.abs(d)<1e-6)return null;const u=x1*y2-y1*x2,v=x3*y4-y3*x4;return[(u*(x3-x4)-(x1-x2)*v)/d,(u*(y3-y4)-(y1-y2)*v)/d]};
+ // 카드 모서리는 반지름 3mm로 둥글다: 그 호를 따라 안팎 색이 갈리면 진짜 카드 끝이다
+ const arc=Q=>{const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,ax=x1-x2,bx=x3-x2,sx=x0-x1+x2-x3,ay=y1-y2,by=y3-y2,sy=y0-y1+y2-y3,n=ax*by-bx*ay,g=(sx*by-bx*sy)/n,h=(ax*sy-sx*ay)/n,A=x1-x0+g*x1,B=x3-x0+h*x3,F=y1-y0+g*y1,G=y3-y0+h*y3,at=(u,v)=>{const z=g*u+h*v+1;return[(A*u+B*v+x0)/z,(F*u+G*v+y0)/z]};let m=0;
+  for(let k=0;k<4;k++){let best=0;const X=k==1||k==2,Y=k>1;let s=0;for(let i=0;i<7;i++){const t=(18+9*i)*Math.PI/180,f=r=>{const mx=3-r*Math.cos(t),my=3-r*Math.sin(t);return at((X?63-mx:mx)/63,(Y?88-my:my)/88)},p=f(3+CFG.w),q=f(3-CFG.w);let d=0;for(let e=0;e<3;e++)d+=Math.abs(px(p[0],p[1],e)-px(q[0],q[1],e));s+=Math.min(1,d/CFG.ad)}m+=s/7}return m/4};
+ let L=[],best=null;for(const a of sides[0])for(const b of sides[1])for(const c of sides[2])for(const d of sides[3]){const Q=[X(d,a),X(a,b),X(b,c),X(c,d)];if(Q.some(p=>!p))continue;const w=(len(Q[0],Q[1])+len(Q[3],Q[2]))/2,h=(len(Q[0],Q[3])+len(Q[1],Q[2]))/2,ra=Math.abs(Math.log(w/h/(63/88)));
+  L.push({Q,ra,s:[a.s,b.s,c.s,d.s],v:a.s+b.s+c.s+d.s-CFG.ra*Math.max(0,ra-.012)-CFG.d*(Math.abs(a.m)+Math.abs(b.m)+Math.abs(c.m)+Math.abs(d.m))/R+CFG.o*(a.m+b.m+c.m+d.m)/R})}
+ L.sort((a,b)=>b.v-a.v);for(const x of L.slice(0,500)){const v=x.v+CFG.c*arc(x.Q);if(!best||v>best.v)best={...x,v}}
+ if(!best)return{q:q0,s:0,v:-9};return{q:best.Q.map(p=>[p[0]/W,p[1]/H]),s:Math.min(...best.s),ra:best.ra,all:best.s,v:best.v}}
+const EDGE={ra:5,d:.15,o:0,c:3,w:.45,lo:18,hi:50,ad:60,R:.075,nm:7,K:9};
+async function snap(raw,q,R){try{const i=await loadI(raw),k=1000/Math.max(i.width,i.height),c=document.createElement('canvas'),W=c.width=Math.round(i.width*k),H=c.height=Math.round(i.height*k),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);const D=x.getImageData(0,0,W,H).data,a=refine(D,W,H,q,{...EDGE,R:R||EDGE.R}),b=refine(D,W,H,a.q,{...EDGE,R:.02,K:5}),n=okQ(b.q.map(p=>p.map(v=>v*1000)));return n&&b.s>.35?{q:n,s:b.s}:null}catch{return null}}
+/* AI가 짚은 자리에서 시작해 테두리에 맞추고 펴기. 못 찾으면 null */
+async function autoCrop(raw,corners){let q=okQ((Array.isArray(corners)?corners:[]).map(p=>Array.isArray(p)?p:[p?.x,p?.y]));if(q)q=(await snap(raw,q))?.q||q;else{const i=await loadI(raw),x=await snap(raw,defQ(i.width,i.height),.12);if(x&&x.s>.8)q=x.q}return q?{q,img:await warp(raw,q)}:null}
 let phc=null;
 function photo(c){const F=$('ph');phc=F?c:null;if(!F)return;F.innerHTML=cardH(c,1)+(c.raw||c.iv?'<button class="btn y" style="margin-top:18px">모서리 맞추기</button>':'');if(c.raw||c.iv)F.querySelector('.btn').onclick=()=>crop(c)}
 async function crop(c){const F=$('ph');if(!c.raw){const b=F.querySelector('.btn');b.textContent='원본 불러오는 중…';b.disabled=true;try{c.raw=await getRaw(c)}catch{}if($('ph')!==F)return;if(!c.raw){photo(c);return toast('원본 사진을 불러오지 못했어요')}}
  const im=await loadI(c.raw),q=c.q?JSON.parse(JSON.stringify(c.q)):defQ(im.width,im.height);
-  F.innerHTML=`<div class="ed"><img src="${E(c.raw)}" alt="찍은 사진" draggable="false"><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path fill="#1918138c" fill-rule="evenodd"/><polygon fill="none" stroke="#ffd62e" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${['왼쪽 위','오른쪽 위','오른쪽 아래','왼쪽 아래'].map(n=>`<button aria-label="${n} 모서리, 화살표 키로 이동"></button>`).join('')}<canvas width="220" height="220" hidden></canvas></div><p style="color:#fff;font-size:14px;margin-top:14px;text-align:center">동그라미를 카드 모서리에 맞춰 주세요.</p><div class="act" style="width:100%;margin-top:14px"><button class="btn g" id="cc">취소</button><button class="btn y" id="ca">적용</button></div>`;
+  F.innerHTML=`<div class="ed"><img src="${E(c.raw)}" alt="찍은 사진" draggable="false"><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path fill="#1918138c" fill-rule="evenodd"/><polygon fill="none" stroke="#ffd62e" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${['왼쪽 위','오른쪽 위','오른쪽 아래','왼쪽 아래'].map(n=>`<button aria-label="${n} 모서리, 화살표 키로 이동"></button>`).join('')}<canvas width="220" height="220" hidden></canvas></div><p id="cm" style="color:#fff;font-size:14px;margin-top:14px;text-align:center">대충 맞춘 뒤 아래 버튼을 누르면 테두리에 딱 붙어요.</p><button class="btn g" id="snp" style="width:100%;margin-top:12px">테두리에 자동으로 맞추기</button><div class="act" style="width:100%;margin-top:14px"><button class="btn g" id="cc">취소</button><button class="btn y" id="ca">적용</button></div>`;
   const ed=F.querySelector('.ed'),bs=[...ed.querySelectorAll('button')],lp=ed.querySelector('canvas'),pt=()=>{const s=q.map(p=>p.join(',')).join(' ');ed.querySelector('polygon').setAttribute('points',s);ed.querySelector('path').setAttribute('d','M0 0H1V1H0ZM'+q.map(p=>p.join(' ')).join('L')+'Z');bs.forEach((b,i)=>{b.style.left=q[i][0]*100+'%';b.style.top=q[i][1]*100+'%'})};pt();
   const zoom=i=>{const x=lp.getContext('2d'),R=im.width*.055,[a,b]=[q[i][0]*im.width,q[i][1]*im.height];lp.hidden=false;lp.style.left=q[i][0]<.5?'auto':'8px';lp.style.right=q[i][0]<.5?'8px':'auto';x.fillStyle='#191813';x.fillRect(0,0,220,220);x.drawImage(im,a-R,b-R,2*R,2*R,0,0,220,220);x.strokeStyle='#ffd62e';x.lineWidth=2;x.beginPath();x.moveTo(110,80);x.lineTo(110,140);x.moveTo(80,110);x.lineTo(140,110);x.stroke()};
   const set=(i,x,y)=>{const o=q[i];q[i]=[Math.max(0,Math.min(1,x)),Math.max(0,Math.min(1,y))];if(!okQ(q.map(p=>p.map(v=>v*1000))))q[i]=o;pt()};
   bs.forEach((b,i)=>{let st=null;b.onpointerdown=e=>{e.preventDefault();b.focus();try{b.setPointerCapture(e.pointerId)}catch{}st=[e.clientX,e.clientY,...q[i]];zoom(i)};b.onpointermove=e=>{if(!st)return;const r=ed.getBoundingClientRect();set(i,st[2]+(e.clientX-st[0])/r.width,st[3]+(e.clientY-st[1])/r.height);zoom(i)};b.onpointerup=b.onpointercancel=()=>{st=null;lp.hidden=true};
    b.onkeydown=e=>{const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(v){e.preventDefault();set(i,q[i][0]+v[0]*.003,q[i][1]+v[1]*.003)}}});
+  $('snp').onclick=async()=>{const x=await snap(c.raw,q,.05);if(x){q.splice(0,4,...x.q);pt();$('cm').textContent='맞췄어요. 어긋난 곳만 끌어서 고쳐 주세요.'}else $('cm').textContent='테두리를 찾지 못했어요. 직접 맞춰 주세요.'};
   $('cc').onclick=()=>photo(c);$('ca').onclick=async()=>{const im2=await warp(c.raw,q);c.img=im2;c.q=q;photo(c)}}
 /* 스캔 */
 const shrink=(f,m)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};i.src=u});
 function scan(msg){if(CF.url&&aiOn){fetch(CF.url,{credentials:'omit'}).catch(()=>{});cardDB()}open(head('카드 찍기')+`<p class="sub">카드 한 장을 정면으로, 아래쪽 번호까지 보이게 찍어 주세요.</p>${msg?`<p class="say" role="alert">${E(msg)}</p>`:''}
  <div class="act"><label class="btn y pick">카메라로 찍기<input type="file" id="p1" accept="image/*" capture="environment"></label><label class="btn g pick">앨범에서 고르기<input type="file" id="p2" accept="image/*"></label></div>
- <div class="act"><button class="btn g" id="man">직접 입력</button></div><p class="note" style="margin-top:12px">등급카드는 위쪽 라벨까지 나오게 찍어 주세요. 사진 인식은 Google Gemini 무료 버전을 써요.</p>`);
+ <div class="act"><button class="btn g" id="man">직접 입력</button></div><p class="note" style="margin-top:12px">사진 인식은 Google Gemini 무료 버전을 써요.</p>`);
  $('p1').onchange=$('p2').onchange=e=>e.target.files[0]&&read(e.target.files[0]);
  $('man').onclick=()=>result({rar:'SAR',type:'무색',lang:'일본판'},'카드 정보를 적어 주세요.');
 }
@@ -348,9 +385,8 @@ async function identify(r){
  c.ja=lang=='한국판'?(h?.ja||''):(h?.ja||name);c.type=h?.type||(r.kind=='트레이너스'?'트레이너스':'무색');if(!TY[c.type])c.type='무색';
  const rr=str(r.rar).trim().toUpperCase();c.rar=RAR.includes(rr)?rr:h?.rar||'기타';
  const kn=lang=='한국판'?name:koName(c.ja,lang,str(r.ko),r.kind=='트레이너스'?'트레이너스':c.type),part=lang!='한국판'&&(!kn||koName.part);c.ko=kn||str(r.ko)||(lang=='한국판'?name:'');
- if(r.gco){c.gco=GCO.includes(r.gco)?r.gco:'기타';const g=str(r.gno).trim();c.gno=GNO.includes(g)?g:'모름'}
  const t=[why=='ok'?'카드 번호와 이름이 모두 맞아요.':why=='no'?'카드 번호로 찾은 이름이에요. 실제 카드와 같은지 확인해 주세요.':why=='name'?'이름으로 찾은 번호예요. 카드 번호를 확인해 주세요.':'번호표에서 찾지 못했어요. 이름과 번호를 확인해 주세요.'];
- if(part)t.push('한국어 이름은 AI가 옮긴 거라 확인해 주세요.');if(st&&!st.k)t.push('라인업의 한국어 이름을 확인해 주세요.');if(c.gco&&c.gno=='모름')t.push('감정 등급은 읽지 못했어요. 직접 골라 주세요.');
+ if(part)t.push('한국어 이름은 AI가 옮긴 거라 확인해 주세요.');if(st&&!st.k)t.push('라인업의 한국어 이름을 확인해 주세요.');
  return{c,msg:t.join(' ')}}
 /* 사진 인식 문구와 모델: 여기만 고치면 모두에게 반영된다 */
 const PROMPT = [
@@ -360,7 +396,6 @@ const PROMPT = [
   '{"is_card":true, "name":"카드 위쪽에 인쇄된 이름 그대로 (예 バオッキーVSTAR)", "ko":"한국어 공식 카드 이름, 모르면 빈 문자열",',
   '"code":"왼쪽 아래 작은 팩 코드 (예 SV8a, S12a, M2a)", "no":"카드 번호 (예 212/187)", "rar":"번호 옆 등급 글자 (예 SAR, AR, SR, RR, C)",',
   '"set":"확장팩 이름을 확실히 알 때만", "lang":"일본판|한국판|영문판|기타", "kind":"포켓몬|트레이너스|에너지",',
-  '"gco":"감정 케이스에 든 카드면 PSA|BRG|BGS|CGC|기타, 아니면 빈 문자열", "gno":"케이스 라벨의 점수 숫자 (예 10), 안 보이면 빈 문자열",',
   '"corners":[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]}',
   'corners는 케이스나 슬리브가 아니라 카드 종이의 네 모서리다. 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서. x는 가로, y는 세로이고 사진 왼쪽 위가 0,0, 오른쪽 아래가 1000,1000이다.'
 ].join('\n');
@@ -380,7 +415,7 @@ async function look(img,small,deep){
  try{try{r=await ask(deep?DEEP:MODELS,deep?60000:25000)}catch(e){if(a.signal.aborted||deep||!['quota','ai','slow'].includes(e.code))throw e;$('bt').textContent='다른 방법으로 다시 읽고 있어요';r=await ask(DEEP,60000)}}catch(e){if(a.signal.aborted||e.code=='auth')return;return result(blank,e.message+' 사진은 그대로 있으니 직접 적어도 돼요.')}
  if(a.signal.aborted)return;if(!r||r.is_card===false)return scan('사진에서 카드를 찾지 못했어요. 카드가 화면에 가득 차게 다시 찍어 주세요.');
  const x=await identify(r),c={img,raw:img,...x.c};let msg=x.msg;
- const qc=okQ((Array.isArray(r.corners)?r.corners:[]).map(p=>Array.isArray(p)?p:[p?.x,p?.y]));if(qc){c.q=qc;try{c.img=await warp(img,qc)}catch{}}else msg+=' 모서리는 직접 맞춰 주세요.';
+ const cut=await autoCrop(img,r.corners).catch(()=>null);if(cut){c.q=cut.q;c.img=cut.img}else msg+=' 모서리는 직접 맞춰 주세요.';
  if(!deep)c.again=()=>look(img,small,true);LS.set('pk.ms',((Date.now()-t0)/1000).toFixed(1));if(!a.signal.aborted)result(c,msg)}
 const advise=()=>{if($('adv'))$('adv').textContent=`컬렉션의 ${grp({rar:$('k6').value,gco:$('kg').checked})} 칸에 들어가요.`};
 function result(c,msg){c={ko:'',ja:'',set:'',code:'',no:'',val:0,cost:0,...c};
@@ -391,6 +426,8 @@ function result(c,msg){c={ko:'',ja:'',set:'',code:'',no:'',val:0,cost:0,...c};
   S.tab='col';S.rar='전체';$('q').value='';close();render();scrollTo(0,0);$('grid').querySelector(`[data-card="${n.id}"]`)?.scrollIntoView({block:'center'});if(n.type=='무색'&&n.code&&n.no)cardDB().then(D=>{const k=Object.keys(D).find(k=>k.toUpperCase()==n.code.toUpperCase()),y=k&&(D[k].c[String(parseInt(n.no,10))]||'').split('|')[2],x=S.cards.find(x=>x.id==n.id);if(TY[y]&&y!='무색'&&x){x.type=y;render()}});toast('컬렉션에 저장했어요',u)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('x'in d)close();else if('scan'in d)scan();else if(d.go){S.tab=d.go;render();scrollTo(0,0)}else if(d.tx){const t=S.tx.find(x=>x.id==d.tx);t&&txForm(t)}else if(d.card){const c=S.cards.find(x=>x.id==d.card);c&&cardSheet(c)}else if(d.mv)mv(+d.mv);else if(d.f){S.f=d.f;render()}else if(d.r){S.rar=d.r;grid()}});
+/* 파란 테두리는 키보드로 움직일 때만 */
+addEventListener('keydown',e=>{if(e.key=='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);
 const mv=n=>{const [lo,hi]=range(),m=add(S.m,n);if(m<lo||m>hi)return;S.m=m;render()};
 let sx=null;const hd=document.querySelector('#home header');hd.addEventListener('touchstart',e=>{sx=e.target.closest('#fan')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});hd.addEventListener('touchend',e=>{if(!sx)return;const t=e.changedTouches[0],x=t.clientX-sx[0],y=t.clientY-sx[1];sx=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)mv(x<0?1:-1)});
 const F=$('fan');let dg=null,moved=false,tf=0,lt=0,held=false;const settle=()=>{clearTimeout(lt);lt=setTimeout(()=>{if(!held&&!dg)loop()},160)};
