@@ -158,7 +158,7 @@ const WT=c=>c.gno=='감정예정'||c.gno=='감정중',GCO=['PSA','BRG','BGS','CG
 const GR=['등급','HIT','기타','박스'],isB=c=>!!c.x?.box,bq=c=>c.x?.qty||0,worth=c=>isB(c)?c.val*bq(c):c.val,grp=c=>isB(c)?'박스':c.gco?'등급':HI.includes(c.rar)?'HIT':'기타';
 const LAN=['일본판','한국판','영문판','기타'];
 let S={cards:[],tx:[],tab:'home',f:'all',st:'all',ca:false,rar:'전체',m:'',q:null};
-const net=t=>t.amt-t.fee,sumOf=(a,f)=>a.reduce((s,x)=>s+f(x),0),mLabel=m=>m.slice(0,4)+'년 '+ +m.slice(5)+'월';
+const net=t=>t.amt-t.fee,sumOf=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0),mLabel=m=>m.slice(0,4)+'년 '+ +m.slice(5)+'월';
 const lb=c=>{const x={일본판:'일',한국판:'한',영문판:'영'}[c.lang];return x?`<u title="${c.lang}">${x}</u>`:''};
 const IMG=new Map,ikey=c=>c.id+'@'+c.iv,pic=c=>c.img||(c.iv&&IMG.get(ikey(c)))||'';
 const BOX='<svg viewBox="0 0 120 120" style="width:74%;opacity:1"><path d="M16 38l44-18 44 18-44 18z" fill="#fff" opacity=".95"/><path d="M16 38l44 18v48L16 86z" fill="#fff" opacity=".62"/><path d="M104 38L60 56v48l44-18z" fill="#fff" opacity=".8"/><path d="M36 30l44 18v14l-8-4-6 6V54L24 35z" fill="#ffd62e"/></svg>';
@@ -207,7 +207,7 @@ function fan(own){for(const c of own)if(!(c.id in MIX))MIX[c.id]=Math.random();c
 function loop(){const F=$('fan'),n=FL.length;if(FN<3)return 0;const s=step(),i=Math.round(F.scrollLeft/s),mid=FN>>1,to=mid*n+((i%n)+n)%n;if(to==i)return 0;const d=(to-i)*s;F.scrollLeft+=d;tilt();return d}
 function tilt(){const F=$('fan'),w=F.clientWidth;if(!w||!FL.length)return;const s=step(),at=F.scrollLeft/s,B=F.children;FC=FL[Math.round(at)%FL.length]?.id||FC;const a=Math.max(0,Math.floor(at)-5),z=Math.min(B.length-1,Math.ceil(at)+5);
  for(let i=a;i<=z;i++){const b=B[i];if(!b.firstElementChild)b.innerHTML=cardH(FL[i%FL.length]);const t=Math.max(-2,Math.min(2,i-at)),u=Math.abs(t);b.style.transform=`rotate(${(t*8).toFixed(2)}deg) translateY(${(u*10).toFixed(1)}px) scale(${(1-u*.07).toFixed(3)})`;b.style.zIndex=9-Math.round(u*3)}}
-const VER='2027.01.03 04:02';let gh='';const gridH=c=>c.sold?cardH(c):cardH(c).replace('<div class="art">','<div class="art">'+ownS(c));
+const VER='2027.01.03 04:08';let gh='';const gridH=c=>c.sold?cardH(c):cardH(c).replace('<div class="art">','<div class="art">'+ownS(c));
 function grid(){const G=$('grid'),y0=scrollY;G.style.minHeight=G.offsetHeight+'px';try{grid0()}finally{G.style.minHeight='';if(!$('col').hidden&&Math.abs(scrollY-y0)>1)scrollTo(0,y0)}}
 function grid0(){
  const own=S.cards.filter(c=>!c.sold),rs=['전체',...GR],so=S.st=='sold',q=$('q').value.trim().toLowerCase(),k=$('sort').value;
@@ -280,7 +280,7 @@ function viewSheet(c,ed){const b=isB(c),O=(l,v)=>(l.includes(v)?l:[v,...l]).map(
   P=n=>`<span class="pv"><input id="vp" inputmode="numeric" autocomplete="off" placeholder="미입력" aria-label="${n}" value="${c.val?c.val.toLocaleString('ko-KR'):''}">원</span>`,
   l=c.sold?[]:(b?[['수량',bq(c)+'개'],['시세 (1개)',0,P('시세 (1개)')],bq(c)>1?['시세 합계',c.val?won(worth(c)):'-',0,'vsum']:0,['팩 코드',c.code]]:[['시세',0,P('시세')],['카드 라인업',c.set],['원어 이름',c.ja],['등급',c.rar],['감정',0,`<select id="vc" aria-label="감정 회사"><option value="">안 함</option>${O(GCO,c.gco||GCO[0]).replace(c.gco?'':' selected','')}</select>${c.gco?`<select id="vg" aria-label="감정 등급">${O(GNO,c.gno)}</select>`:''}`]]).filter(x=>x&&(x[1]||x[2]));
  open(head(E(nm(c)))+`<div class="frame vw">${cardH(c,1)}${c.sold?'':ownB(c)}</div>${l.length?`<dl class="inf">${l.map(([k,v,h,i])=>`<div><dt>${k}</dt><dd class="${k.startsWith('시세')?'num':''}"${i?` id="${i}"`:''}>${h||E(v)}</dd></div>`).join('')}</dl>`:''}${c.sold?'':`<div class="lk l4">${(b?boxLk(c):cardLk(c)).replaceAll('(일본)','')}</div>`}${saleH(c)}<div class="vft"><div class="act"><button class="btn g" id="vx">삭제</button><button class="btn g" id="ced">수정</button><button class="btn y" id="vok">확인</button></div></div>`);
- let tm;const vp=$('vp');if(vp){vp.oninput=()=>{ed=1;const n=int(vp.value)||0;c.val=n||'';vp.value=n?n.toLocaleString('ko-KR'):'';if($('vsum'))$('vsum').textContent=n?won(worth(c)):'-';clearTimeout(tm);tm=setTimeout(render,500)};vp.onkeydown=e=>{if(e.key=='Enter')vp.blur()}}
+ let tm;const vp=$('vp');if(vp){vp.oninput=()=>{ed=1;const n=int(vp.value)||0;c.val=n;vp.value=n?n.toLocaleString('ko-KR'):'';if($('vsum'))$('vsum').textContent=n?won(worth(c)):'-';clearTimeout(tm);tm=setTimeout(render,500)};vp.onkeydown=e=>{if(e.key=='Enter')vp.blur()}}
  const on=(id,f)=>{const x=$(id);if(x)x.onchange=()=>{f(x.value);render();viewSheet(c,1)}};on('vc',v=>{c.gno=v?c.gno||'감정예정':'';c.gco=v});on('vg',v=>c.gno=v);
  const vo=$('vo');if(vo)vo.onclick=()=>{ed=1;const k=stOf(c)!='keep';c.x={...c.x,sale:!k};vo.classList.toggle('on',k);vo.setAttribute('aria-checked',k);render()};$('ced').onclick=()=>b?boxSheet(c):cardSheet(c);$('vok').onclick=()=>{clearTimeout(tm);close();if(ed){render();toast('저장했어요')}};$('vx').onclick=()=>{const u=keep();S.cards=S.cards.filter(x=>x!==c);close();render();toast('컬렉션에서 뺐어요',u)}}
 /* 시세 사이트 검색어. 크림: 이름 등급 라인업 / 번개장터: 이름 등급 (감정 등급) / 카드러쉬: 원어 이름 번호 / 스니덩크: 원어 이름 등급 번호 */
